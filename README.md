@@ -13,7 +13,6 @@ This topic interests me because I have always been fascinated by movies. I have 
 MovieLens Small from GroupLens (see data/README.md): 100,836 ratings from 610 users on 9,724 movies, rated 0.5 to 5 stars, 1996 to 2018. One observation is one rating by one user of one movie, with a timestamp. Movie titles and genres come from movies.csv.
 
 The user by movie matrix is only about 1.75 filled. The median movie has 2 training ratings and the median user has 56, as shown in Figure 0. 
-! [Figure 0: rating distribution] (figures/fig0_data_overview.png)
 48% of the ratings are 4 or above, which is generous and is the liked threshold. 
 
 In terms of data cleaning, it was relatively straightforward as there were no missing values or duplicate user, movie pairs found, and all ratings were in range. 
