@@ -1,0 +1,13 @@
+model,bucket,mse,n_test
+Matrix factorization,0 (unseen),1.1345342322743386,389
+Matrix factorization,1-4,0.8484513660114456,1139
+Matrix factorization,5-19,0.7121653439832835,2444
+Matrix factorization,20+,0.6721923046441615,6121
+Neural network,0 (unseen),0.9514387725102821,389
+Neural network,1-4,0.8017526630063235,1139
+Neural network,5-19,0.7185632696325205,2444
+Neural network,20+,0.7150534668240536,6121
+"NN + genres, wider tuning",0 (unseen),0.9291674944082162,389
+"NN + genres, wider tuning",1-4,0.7958963872416158,1139
+"NN + genres, wider tuning",5-19,0.7198026571394261,2444
+"NN + genres, wider tuning",20+,0.6931402658339,6121

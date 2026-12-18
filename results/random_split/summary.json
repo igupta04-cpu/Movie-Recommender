@@ -1,0 +1,30 @@
+{
+  "split": "random",
+  "best_hyperparameters": {
+    "bias": {
+      "reg": 2.0
+    },
+    "svd": {
+      "k": 10,
+      "bias_reg": 2.0
+    },
+    "mf": {
+      "k": 128,
+      "reg": 0.1
+    },
+    "nn": {
+      "k": 64,
+      "reg": 0.01,
+      "dropout": 0.2
+    }
+  },
+  "majority_class_accuracy": 0.5211532745467156,
+  "cold_start_test_fraction": 0.03854156345982364,
+  "n_users": 610,
+  "n_movies": 9724,
+  "n_train": 80650,
+  "n_val": 10093,
+  "n_test": 10093,
+  "topn_alpha": 1.0,
+  "runtime_seconds": 834.8
+}
