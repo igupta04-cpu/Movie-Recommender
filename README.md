@@ -17,6 +17,8 @@ The user by movie matrix is only about 1.75 filled. The median movie has 2 train
 
 In terms of data cleaning, it was relatively straightforward as there were no missing values or duplicate user, movie pairs found, and all ratings were in range. 
 
+![Figure 0: rating distribution](figures/fig0_data_overview.png)
+
 The data split was also done chronologically, within each user. Each user's ratings are sorted by time. The first 80% are training, then 10% validation, and the last 10% test. So every model predicts a user's future ratings from their past ones, which is how a recommender is actually used. Every test user has training history, but 9.4% of test ratings are for movies nobody had rated in the training data (new movies keep arriving). The test ratings are also a bit lower on average than the training ratings (3.46 vs 3.51).
 
 To compare, I also ran everything with a random per-user split, and those results are in results/random_split/ and figures/random_split/.
