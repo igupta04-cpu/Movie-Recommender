@@ -10,7 +10,7 @@ This topic interests me because I have always been fascinated by movies. I have 
 
 ## Dataset 
 
-MovieLens Small from GroupLens (see data/README.md): 100,836 ratings from 610 users on 9,724 movies, rated 0.5 to 5 stars, 1996 to 2018. One observation is one rating by one user of one movie, with a timestamp. Movie titles and genres come from movies.csv.
+MovieLens Small from GroupLens (see data/README.md): 100,836 ratings from 610 users on 9,724 movies, rated 0.5 to 5 stars, 1996 to 2018. One observation is one rating by one user of one movie, with a timestamp. Movie titles and genres come from movies.csv. I chose MovieLens (Small version) because it is a widely used benchmark for recommender systems, and it has timestamps that let me predict each user's future ratings from their past ones, while being small enough to train every model on a laptop.
 
 The user by movie matrix is only about 1.75 filled. The median movie has 2 training ratings and the median user has 56, as shown in Figure 0. 
 48% of the ratings are 4 or above, which is generous and is the liked threshold. 
