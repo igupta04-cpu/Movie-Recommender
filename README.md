@@ -67,6 +67,8 @@ The models were evaluated using 3 metrics
 | Matrix factorization (k=128) | 0.810 | 0.631 | **0.773** |
 | Neural network (k=16) | 0.806 | 0.630 | 0.766 |
 
+![Figure 3: Model comparison](figures/fig3_model_comparison.png)
+
 **1. The bias baseline accounted for most of the improvement.** Adding user and movie biases reduced MSE by 30%, while the best-performing model improved upon it by only an additional 1%.
 
 **2. Increasing model complexity provided limited improvements.** Truncated SVD achieved the lowest MSE (0.802), with a small but statistically significant improvement over the bias baseline (paired Confidence Interval [−0.011, −0.005]). The neural network and matrix factorization performed similarly to the baseline.
@@ -77,9 +79,15 @@ The models were evaluated using 3 metrics
 
 **5. Regularization helped prevent overfitting (Figure 1)** With weak regularization (λ = 0.01), training error approached zero while validation error increased. With stronger regularization (λ = 0.1), validation MSE remained between 0.78 and 0.81.
 
+![Figure 1: MSE vs latent factors](figures/fig1_mse_vs_latent_factors.png)
+
 **6. The embeddings captured some genre-related patterns (Figure 2).** Despite not receiving genre information, matrix factorization partially separated Children's and Horror movies after PCA. The first two principal components explained 15% of the variance.
 
+![Figure 2: Movie embeddings (PCA)](figures/fig2_movie_embeddings_pca.png)
+
 **7.Users with fewer ratings were harder to predict (Figure 4).** Users with fewer than 30 training ratings had an MSE of approximately 1.0, compared to 0.77–0.79 for users with 300+ ratings.
+
+![Figure 4: Error by user activity](figures/fig4_error_by_user_activity.png)
 
 ## Random vs Chronological Split (Figure 6)
 
@@ -90,6 +98,8 @@ The models were evaluated using 3 metrics
 | Truncated SVD | 0.728 | 0.802 |
 | Matrix factorization | **0.720** | 0.810 |
 | Neural network | 0.733 | 0.806 |
+
+![Figure 6: Split comparison](figures/fig6_split_comparison.png)
 
 Every model performed worse under the chronological split. The matrix factorization performed the best under the random split, but the advantage it had over the bias baseline went away when predicting future ratings. 
 
@@ -102,6 +112,8 @@ Due to the small improvements from the original neural network, I explored 2 app
 2. Genre features: I mapped each movie's multi-hot genre vector to an embedding and incorporated it into the movie embedding, along with a genre bias. This allows the model to learn from movies with similar genres.
 
 I also incorporated genre features into matrix factorization and tuned its hyperparameters.
+
+![Figure 5: NN follow-up](figures/fig5_nn_followup.png)
 
 | Model | Chosen settings | Test MSE | Accuracy | AUC |
 |---|---|---|---|---|
@@ -125,6 +137,8 @@ I tested 24 configurations with four to five hidden layers, varying layer sizes,
 
 Both versions, with and without genres, selected the same architecture: four hidden layers (1024-512-256-128), dropout of 0.5, and no batch normalization. This resulted in nearly 200 times as many MLP weights as the original network.
 
+![Figure 8: Deep NN](figures/fig8_deep_nn.png)
+
 | Model | MLP weights | Test MSE | Accuracy | AUC | Top-10 hit rate (with popularity) |
 |---|---|---|---|---|---|
 | NN (original) | 4,225 | 0.806 | 0.630 | 0.766 | 21.4% |
@@ -144,6 +158,8 @@ Both versions, with and without genres, selected the same architecture: four hid
 I ranked movies that each user had not rated in the training or validation sets and selected the top 10. I then compared these recommendations with movies the user subsequently rated 4 stars or higher.
 
 The main metric, Hit Rate@10, measures the percentage of eligible users (565) whose recommendations included at least one such movie. Additional metrics, including precision, recall, and NDCG@10, are available in results/topn_results.csv.
+
+![Figure 7: Top-10 recommendations](figures/fig7_top10_recommendations.png)
 
 | Method | Hit rate@10 | Precision@10 | Different movies recommended |
 |---|---|---|---|
