@@ -210,7 +210,7 @@ class TorchRecommender:
         self.history = {"train": [], "val": []}
 
     def build(self, mu):
-        raise NotImplementedError
+        pass
 
     @staticmethod
     def _tensors(df):
